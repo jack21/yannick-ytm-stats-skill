@@ -7,10 +7,15 @@ on:
 
 jobs:
   syntax-and-smoke:
-    runs-on: ubuntu-latest
+    runs-on: ${{ matrix.os }}
     strategy:
       matrix:
-        python-version: ["3.8", "3.12"]
+        include:
+          # 最低支援版本；ubuntu-latest（26.04 起）已不提供 Python 3.8，固定用 24.04
+          - python-version: "3.8"
+            os: ubuntu-24.04
+          - python-version: "3.12"
+            os: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
 
